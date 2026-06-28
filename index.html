@@ -5,868 +5,114 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Miss me?</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            user-select: none;
-        }
-
-        body {
-            background: white;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'SamsungOne', 'SamsungOneUI', 'Samsung Sans', sans-serif;
-            overflow: hidden;
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            cursor: default;
-        }
-
-        @font-face {
-            font-family: 'SamsungOne';
-            src: local('SamsungOne'), local('SamsungOneUI'), local('Samsung Sans');
-        }
-
-        .inventory {
-            position: fixed;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: #e8e8e8;
-            padding: 15px;
-            border: 1px solid #aaa;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            z-index: 1000;
-            width: 120px;
-        }
-
-        .inventory-title {
-            font-family: 'SamsungOne', monospace;
-            font-size: 13px;
-            font-weight: bold;
-            color: #222;
-            padding-bottom: 6px;
-        }
-
-        .inventory-slot {
-            width: 90px;
-            height: 90px;
-            background: white;
-            border: 1px solid #888;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        body { background: white; min-height: 100vh; display: flex; justify-content: center; align-items: center; font-family: 'SamsungOne','SamsungOneUI','Samsung Sans',sans-serif; overflow: hidden; position: fixed; width: 100%; height: 100%; cursor: default; }
+        @font-face { font-family: 'SamsungOne'; src: local('SamsungOne'), local('SamsungOneUI'), local('Samsung Sans'); }
+        .inventory { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); background: #e8e8e8; padding: 15px; border: 1px solid #aaa; display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 1000; width: 120px; }
+        .inventory-title { font-family: 'SamsungOne', monospace; font-size: 13px; font-weight: bold; color: #222; padding-bottom: 6px; }
+        .inventory-slot { width: 90px; height: 90px; background: white; border: 1px solid #888; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
         .inventory-slot:hover { background: #f0f0f0; }
-
-        .inventory-slot.pulse {
-            animation: slotPulse 0.5s ease-in-out infinite;
-        }
-
-        @keyframes slotPulse {
-            0%, 100% { background: white; border-color: #888; }
-            50% { background: #ff8888; border-color: #ff0000; box-shadow: 0 0 10px rgba(255,68,68,0.3); }
-        }
-
+        .inventory-slot.pulse { animation: slotPulse 0.5s ease-in-out infinite; }
+        @keyframes slotPulse { 0%,100% { background: white; border-color: #888; } 50% { background: #ff8888; border-color: #ff0000; box-shadow: 0 0 10px rgba(255,68,68,0.3); } }
         .inventory-slot img { width: 70px; height: 70px; object-fit: contain; }
-        .slot-label {
-            font-family: 'SamsungOne', monospace;
-            font-size: 9px;
-            margin-top: 4px;
-            color: #333;
-        }
-
-        .canvas-container {
-            position: relative;
-            display: inline-block;
-        }
-        canvas {
-            display: block;
-            width: 900px;
-            height: 600px;
-            cursor: crosshair;
-        }
-
-        .target-message {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background: #1a1a1a;
-            color: #ff4444;
-            padding: 6px 12px;
-            font-family: 'SamsungOne', monospace;
-            font-size: 13px;
-            font-weight: bold;
-            pointer-events: none;
-            z-index: 200;
-            transition: all 0.5s ease-out;
-            white-space: nowrap;
-        }
-
-        .target-message.growing {
-            background: rgba(0,0,0,0.9);
-            transition: all 2s ease-out;
-        }
-
-        .magnifier {
-            position: fixed;
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 2px solid #222;
-            box-shadow: 0 0 0 3px rgba(255,255,255,0.5);
-            pointer-events: none;
-            z-index: 10000;
-            display: none;
-            overflow: hidden;
-            background: #111;
-        }
+        .slot-label { font-family: 'SamsungOne', monospace; font-size: 9px; margin-top: 4px; color: #333; }
+        .canvas-container { position: relative; display: inline-block; }
+        canvas { display: block; width: 900px; height: 600px; cursor: crosshair; }
+        .target-message { position: fixed; bottom: 20px; left: 20px; background: #1a1a1a; color: #ff4444; padding: 6px 12px; font-family: 'SamsungOne', monospace; font-size: 13px; font-weight: bold; pointer-events: none; z-index: 200; transition: all 0.5s ease-out; white-space: nowrap; }
+        .target-message.growing { background: rgba(0,0,0,0.9); transition: all 2s ease-out; }
+        .magnifier { position: fixed; width: 200px; height: 200px; border-radius: 50%; border: 2px solid #222; box-shadow: 0 0 0 3px rgba(255,255,255,0.5); pointer-events: none; z-index: 10000; display: none; overflow: hidden; background: #111; }
         .magnifier-canvas { width: 100%; height: 100%; display: block; }
-        .magnifier .crosshair-line-h, .magnifier .crosshair-line-v {
-            position: absolute;
-            background: #222;
-        }
+        .magnifier .crosshair-line-h, .magnifier .crosshair-line-v { position: absolute; background: #222; }
         .magnifier .crosshair-line-h { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
         .magnifier .crosshair-line-v { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
-        .magnifier .crosshair-center {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 12px;
-            height: 12px;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 4;
-        }
-        .magnifier .crosshair-center::before,
-        .magnifier .crosshair-center::after {
-            content: "";
-            position: absolute;
-            background: white;
-        }
-        .magnifier .crosshair-center::before {
-            top: 50%;
-            left: 0;
-            right: 0;
-            height: 2px;
-            transform: translateY(-50%);
-        }
-        .magnifier .crosshair-center::after {
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            transform: translateX(-50%);
-        }
-
-        .zoom-level, .hit-counter {
-            position: fixed;
-            background: #1a1a1a;
-            padding: 6px 12px;
-            color: #ddd;
-            font-family: 'SamsungOne', monospace;
-            font-size: 11px;
-            border: 1px solid #555;
-            pointer-events: none;
-            z-index: 200;
-        }
+        .magnifier .crosshair-center { position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%); pointer-events: none; z-index: 4; }
+        .magnifier .crosshair-center::before, .magnifier .crosshair-center::after { content: ""; position: absolute; background: white; }
+        .magnifier .crosshair-center::before { top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-50%); }
+        .magnifier .crosshair-center::after { left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); }
+        .zoom-level, .hit-counter { position: fixed; background: #1a1a1a; padding: 6px 12px; color: #ddd; font-family: 'SamsungOne', monospace; font-size: 11px; border: 1px solid #555; pointer-events: none; z-index: 200; }
         .zoom-level { bottom: 20px; right: 20px; }
         .hit-counter { top: 20px; right: 20px; color: #ff4444; font-weight: bold; }
-
-        .tooltip {
-            position: absolute;
-            background: #222;
-            color: #ddd;
-            padding: 4px 8px;
-            font-size: 10px;
-            font-family: 'SamsungOne', monospace;
-            pointer-events: none;
-            z-index: 1001;
-            white-space: nowrap;
-            border: 1px solid #555;
-        }
-
-        .sms-card {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 340px;
-            background: #f5f5f5;
-            border: 1px solid #ccc;
-            padding: 16px 20px;
-            font-family: 'SamsungOne', monospace;
-            z-index: 3000;
-            display: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            cursor: grab;
-        }
+        .tooltip { position: absolute; background: #222; color: #ddd; padding: 4px 8px; font-size: 10px; font-family: 'SamsungOne', monospace; pointer-events: none; z-index: 1001; white-space: nowrap; border: 1px solid #555; }
+        .sms-card { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 340px; background: #f5f5f5; border: 1px solid #ccc; padding: 16px 20px; font-family: 'SamsungOne', monospace; z-index: 3000; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); cursor: grab; }
         .sms-card:active { cursor: grabbing; }
-        .sms-header {
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 6px;
-            margin-bottom: 12px;
-            font-size: 12px;
-            color: #555;
-            cursor: grab;
-        }
+        .sms-header { display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; padding-bottom: 6px; margin-bottom: 12px; font-size: 12px; color: #555; cursor: grab; }
         .sms-header:active { cursor: grabbing; }
         .sms-sender { font-weight: bold; color: #0066cc; }
         .sms-time { font-size: 10px; color: #888; }
-        .sms-body {
-            font-size: 18px;
-            font-weight: 500;
-            margin: 12px 0 20px 0;
-            color: #111;
-            text-align: center;
-        }
-        .sms-buttons {
-            display: flex;
-            gap: 25px;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            min-height: 60px;
-        }
-        .sms-btn {
-            font-family: 'SamsungOne', monospace;
-            background: #e0e0e0;
-            border: 1px solid #aaa;
-            padding: 6px 20px;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .btn-yes {
-            font-size: 17px;
-            padding: 7px 28px;
-            background: #0077ff;
-            border-color: #0055aa;
-            color: white;
-        }
-        .btn-no {
-            font-size: 14px;
-            background: #eeeeee;
-        }
-        .btn-no:hover {
-            font-size: 17px;
-            padding: 7px 28px;
-            background: #0077ff;
-            border-color: #0055aa;
-            color: white;
-        }
+        .sms-body { font-size: 18px; font-weight: 500; margin: 12px 0 20px 0; color: #111; text-align: center; }
+        .sms-buttons { display: flex; gap: 25px; justify-content: center; align-items: center; position: relative; min-height: 60px; }
+        .sms-btn { font-family: 'SamsungOne', monospace; background: #e0e0e0; border: 1px solid #aaa; padding: 6px 20px; font-size: 15px; cursor: pointer; transition: all 0.2s ease; }
+        .btn-yes { font-size: 17px; padding: 7px 28px; background: #0077ff; border-color: #0055aa; color: white; }
+        .btn-no { font-size: 14px; background: #eeeeee; }
+        .btn-no:hover { font-size: 17px; padding: 7px 28px; background: #0077ff; border-color: #0055aa; color: white; }
         body.sms-mode, body.sms-mode * { cursor: default !important; }
-
-        .black-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: black;
-            z-index: 9999;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 1.2s ease;
-        }
-        .black-screen.active { 
-            opacity: 1; 
-            pointer-events: all; 
-        }
-        .black-screen.no-transition {
-            transition: none;
-        }
-        
-        .game-world.blackout { 
-            opacity: 0; 
-            pointer-events: none; 
-        }
-        
-        .game-world {
-            position: relative;
-            transition: opacity 0.6s ease;
-        }
-        
-        .game-world.hidden {
-            display: none;
-        }
-
-        /* Visual Novel Overlay */
-        .vn-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: transparent;
-            z-index: 20000;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-        }
-        
-        .vn-avatar {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 5;
-            pointer-events: none;
-        }
-        
-        .avatar-img {
-            max-width: 50%;
-            max-height: 60vh;
-            object-fit: contain;
-            filter: drop-shadow(0 0 20px rgba(0,0,0,0.3));
-        }
-        
-        .vn-text {
-            position: fixed;
-            bottom: 15%;
-            left: 0;
-            right: 0;
-            color: #e0e0e0;
-            font-family: 'SamsungOne', monospace;
-            font-size: 24px;
-            line-height: 1.5;
-            text-align: center;
-            max-width: 80%;
-            margin: 0 auto;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-            z-index: 10;
-            pointer-events: none;
-            background: transparent;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        
-        .vn-image-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: black;
-            z-index: 20;
-            cursor: pointer;
-        }
-        
-        .vn-image {
-            max-width: 95vw;
-            max-height: 95vh;
-            object-fit: contain;
-            display: none;
-        }
-        
+        .black-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: black; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+        .black-screen.active { opacity: 1; pointer-events: all; }
+        .black-screen.no-transition { transition: none; }
+        .game-world.blackout { opacity: 0; pointer-events: none; }
+        .game-world { position: relative; transition: opacity 0.6s ease; }
+        .game-world.hidden { display: none; }
+        .vn-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: transparent; z-index: 20000; display: none; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; }
+        .vn-avatar { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; justify-content: center; align-items: center; z-index: 5; pointer-events: none; }
+        .avatar-img { max-width: 50%; max-height: 60vh; object-fit: contain; filter: drop-shadow(0 0 20px rgba(0,0,0,0.3)); }
+        .vn-text { position: fixed; bottom: 15%; left: 0; right: 0; color: #e0e0e0; font-family: 'SamsungOne', monospace; font-size: 24px; line-height: 1.5; text-align: center; max-width: 80%; margin: 0 auto; text-shadow: 0 1px 3px rgba(0,0,0,0.5); z-index: 10; pointer-events: none; background: transparent; left: 50%; transform: translateX(-50%); }
+        .vn-image-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background: black; z-index: 20; cursor: pointer; }
+        .vn-image { max-width: 95vw; max-height: 95vh; object-fit: contain; display: none; }
         .vn-image.show { display: block; }
-        
-        .vn-nav {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            display: flex;
-            gap: 8px;
-            z-index: 100;
-        }
-        
-        .vn-nav-btn {
-            background: rgba(0,0,0,0.3);
-            backdrop-filter: blur(4px);
-            border: none;
-            color: rgba(255,255,255,0.7);
-            font-size: 14px;
-            cursor: pointer;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-        }
-        
-        .bg-avatar {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            max-width: 60%;
-            max-height: 60%;
-            object-fit: contain;
-            z-index: 15000;
-            opacity: 0;
-            transition: opacity 1s ease;
-            pointer-events: none;
-        }
-        
+        .vn-nav { position: fixed; bottom: 20px; right: 20px; display: flex; gap: 8px; z-index: 100; }
+        .vn-nav-btn { background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); border: none; color: rgba(255,255,255,0.7); font-size: 14px; cursor: pointer; width: 28px; height: 28px; border-radius: 50%; }
+        .bg-avatar { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 60%; max-height: 60%; object-fit: contain; z-index: 15000; opacity: 0; transition: opacity 1s ease; pointer-events: none; }
         .bg-avatar.show { opacity: 1; }
-
-        /* Post-Sequence Buttons */
-        .post-buttons {
-            position: fixed;
-            bottom: 8%;
-            left: 0;
-            right: 0;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            z-index: 30000;
-            opacity: 0;
-            transition: opacity 1s ease;
-            pointer-events: none;
-            flex-wrap: wrap;
-            padding: 0 20px;
-        }
-        
-        .post-buttons.show {
-            opacity: 1;
-            pointer-events: all;
-        }
-        
-        .simple-btn {
-            background: black;
-            border: 1px solid #444;
-            color: white;
-            font-family: 'SamsungOne', monospace;
-            font-size: 13px;
-            padding: 8px 14px;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
-            min-width: 90px;
-        }
-        
-        .simple-btn:hover {
-            background: #222;
-            border-color: #888;
-        }
-        
-        /* Speech bubble above avatar */
-        .speech-bubble {
-            position: fixed;
-            top: 18%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: black;
-            border: 1px solid #444;
-            padding: 8px 20px;
-            z-index: 30001;
-            opacity: 0;
-            transition: opacity 1s ease;
-            pointer-events: none;
-            white-space: nowrap;
-        }
-        
-        .speech-bubble.show {
-            opacity: 1;
-            pointer-events: all;
-        }
-        
-        .speech-bubble::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 10px solid transparent;
-            border-right: 10px solid transparent;
-            border-top: 10px solid black;
-        }
-        
-        .speech-bubble .simple-btn {
-            background: transparent;
-            border: none;
-            padding: 0;
-            font-size: 16px;
-            min-width: auto;
-        }
-        
-        .speech-bubble .simple-btn:hover {
-            background: transparent;
-            color: #aaa;
-        }
-        
-        /* Museum Overlay - No frame, no caption */
-        .museum-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: black;
-            z-index: 40000;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-        }
-        
-        .museum-img {
-            max-width: 90vw;
-            max-height: 90vh;
-            object-fit: contain;
-            display: block;
-        }
-        
-        /* Confetti Canvas */
-        #confetti-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 35000;
-        }
-        
-        .hidden {
-            display: none;
-        }
-        
-        /* Back to menu button during sport mode */
-        .back-menu-btn {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: black;
-            border: 1px solid #444;
-            color: white;
-            font-family: 'SamsungOne', monospace;
-            font-size: 13px;
-            padding: 8px 14px;
-            cursor: pointer;
-            z-index: 30002;
-            display: none;
-            transition: all 0.2s;
-        }
-        
-        .back-menu-btn:hover {
-            background: #222;
-            border-color: #888;
-        }
-        
-        /* Explosion Game Styles */
-        .explosion-game-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('https://www.infranews.ru/wp-content/uploads/2023/07/1920_aerialviewofvancouverport.jpg');
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            z-index: 50000;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .fireworks-btn {
-            background: linear-gradient(145deg, #C59B27 0%, #F5D76E 20%, #E8C345 50%, #F5D76E 80%, #C59B27 100%);
-            border: 1px solid #A67C1E;
-            color: white;
-            font-size: 2rem;
-            font-weight: bold;
-            padding: 24px 48px;
-            cursor: pointer;
-            font-family: 'SamsungOne', 'Samsung Sans', system-ui, 'Segoe UI', sans-serif;
-            letter-spacing: 2px;
-            text-shadow: 0px 1px 2px rgba(0,0,0,0.3);
-            border-radius: 0px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,245,200,0.6), inset 0 -1px 0 rgba(0,0,0,0.1);
-            transition: transform 0.08s linear, box-shadow 0.1s ease;
-            margin-bottom: 30px;
-        }
-        
-        .fireworks-btn:active {
-            transform: scale(0.96);
-            background: linear-gradient(145deg, #B8891F 0%, #E2BE4A 20%, #D4A830 50%, #E2BE4A 80%, #B8891F 100%);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,245,200,0.4);
-        }
-        
-        .fireworks-btn:hover {
-            background: linear-gradient(145deg, #D4A830 0%, #F8E08A 20%, #EDD066 50%, #F8E08A 80%, #D4A830 100%);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,250,210,0.8);
-            transform: scale(1.01);
-        }
-        
-        .chaos-explosion {
-            position: fixed;
-            z-index: 50001;
-            pointer-events: none;
-            animation: fadeOut 1.2s ease-out forwards;
-        }
-        
-        .chaos-explosion img {
-            width: auto;
-            height: auto;
-            max-width: 150px;
-            max-height: 150px;
-            pointer-events: none;
-            display: block;
-        }
-        
-        .chaos-explosion.large img {
-            max-width: 250px;
-            max-height: 250px;
-        }
-        
-        .chaos-explosion.tiny img {
-            max-width: 60px;
-            max-height: 60px;
-        }
-        
-        @keyframes fadeOut {
-            0% { opacity: 1; transform: scale(0.8); }
-            30% { transform: scale(1.2); }
-            100% { opacity: 0; transform: scale(1.5); display: none; }
-        }
-        
-        .shake {
-            animation: screenShake 0.15s ease-in-out 0s 2;
-        }
-        
-        @keyframes screenShake {
-            0% { transform: translate(0px, 0px); }
-            25% { transform: translate(3px, -2px); }
-            50% { transform: translate(-2px, 4px); }
-            75% { transform: translate(1px, -1px); }
-            100% { transform: translate(0px, 0px); }
-        }
-        
-        .explosion-counter {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: transparent;
-            color: white;
-            padding: 8px 12px;
-            font-family: 'SamsungOne', 'Samsung Sans', monospace;
-            font-size: 18px;
-            font-weight: 600;
-            z-index: 50001;
-            pointer-events: none;
-            border: none;
-            text-shadow: 0px 0px 3px rgba(0,0,0,0.5);
-        }
-        
-        .explosion-back-btn {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0,0,0,0.8);
-            border: 1px solid #888;
-            color: white;
-            font-family: 'SamsungOne', monospace;
-            font-size: 16px;
-            padding: 12px 24px;
-            cursor: pointer;
-            z-index: 50002;
-            transition: all 0.2s;
-        }
-        
-        .explosion-back-btn:hover {
-            background: #222;
-            border-color: #aaa;
-        }
-        
-        /* Sport Mode Container */
-        .sport-mode-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: white;
-            z-index: 45000;
-            display: none;
-        }
-        
-        .sport-canvas-container {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            display: inline-block;
-        }
-        
-        .sport-canvas {
-            display: block;
-            width: 900px;
-            height: 600px;
-            cursor: crosshair;
-        }
-        
-        .sport-hit-counter {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: #1a1a1a;
-            padding: 6px 12px;
-            color: #ff4444;
-            font-family: 'SamsungOne', monospace;
-            font-size: 11px;
-            font-weight: bold;
-            border: 1px solid #555;
-            pointer-events: none;
-            z-index: 45001;
-        }
-        
-        .sport-zoom-level {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #1a1a1a;
-            padding: 6px 12px;
-            color: #ddd;
-            font-family: 'SamsungOne', monospace;
-            font-size: 11px;
-            border: 1px solid #555;
-            pointer-events: none;
-            z-index: 45001;
-        }
-        
-        .sport-magnifier {
-            position: fixed;
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 2px solid #222;
-            box-shadow: 0 0 0 3px rgba(255,255,255,0.5);
-            pointer-events: none;
-            z-index: 45002;
-            display: none;
-            overflow: hidden;
-            background: #111;
-        }
-        
-        .sport-magnifier canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-        
-        .sport-magnifier .crosshair-line-h,
-        .sport-magnifier .crosshair-line-v {
-            position: absolute;
-            background: #222;
-        }
+        .post-buttons { position: fixed; bottom: 8%; left: 0; right: 0; display: flex; justify-content: center; gap: 15px; z-index: 30000; opacity: 0; transition: opacity 1s ease; pointer-events: none; flex-wrap: wrap; padding: 0 20px; }
+        .post-buttons.show { opacity: 1; pointer-events: all; }
+        .simple-btn { background: black; border: 1px solid #444; color: white; font-family: 'SamsungOne', monospace; font-size: 13px; padding: 8px 14px; cursor: pointer; transition: all 0.2s; text-align: center; min-width: 90px; }
+        .simple-btn:hover { background: #222; border-color: #888; }
+        .speech-bubble { position: fixed; top: 18%; left: 50%; transform: translateX(-50%); background: black; border: 1px solid #444; padding: 8px 20px; z-index: 30001; opacity: 0; transition: opacity 1s ease; pointer-events: none; white-space: nowrap; }
+        .speech-bubble.show { opacity: 1; pointer-events: all; }
+        .speech-bubble::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid black; }
+        .speech-bubble .simple-btn { background: transparent; border: none; padding: 0; font-size: 16px; min-width: auto; }
+        .speech-bubble .simple-btn:hover { background: transparent; color: #aaa; }
+        .museum-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: black; z-index: 40000; display: none; justify-content: center; align-items: center; cursor: pointer; }
+        .museum-img { max-width: 90vw; max-height: 90vh; object-fit: contain; display: block; }
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 35000; }
+        .hidden { display: none; }
+        .back-menu-btn { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: black; border: 1px solid #444; color: white; font-family: 'SamsungOne', monospace; font-size: 13px; padding: 8px 14px; cursor: pointer; z-index: 30002; display: none; transition: all 0.2s; }
+        .back-menu-btn:hover { background: #222; border-color: #888; }
+        .explosion-game-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://www.infranews.ru/wp-content/uploads/2023/07/1920_aerialviewofvancouverport.jpg'); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed; z-index: 50000; display: none; flex-direction: column; justify-content: center; align-items: center; }
+        .fireworks-btn { background: linear-gradient(145deg, #C59B27 0%, #F5D76E 20%, #E8C345 50%, #F5D76E 80%, #C59B27 100%); border: 1px solid #A67C1E; color: white; font-size: 2rem; font-weight: bold; padding: 24px 48px; cursor: pointer; font-family: 'SamsungOne','Samsung Sans',system-ui,'Segoe UI',sans-serif; letter-spacing: 2px; text-shadow: 0px 1px 2px rgba(0,0,0,0.3); border-radius: 0px; box-shadow: 0 4px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,245,200,0.6), inset 0 -1px 0 rgba(0,0,0,0.1); transition: transform 0.08s linear, box-shadow 0.1s ease; margin-bottom: 30px; }
+        .fireworks-btn:active { transform: scale(0.96); background: linear-gradient(145deg, #B8891F 0%, #E2BE4A 20%, #D4A830 50%, #E2BE4A 80%, #B8891F 100%); box-shadow: 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,245,200,0.4); }
+        .fireworks-btn:hover { background: linear-gradient(145deg, #D4A830 0%, #F8E08A 20%, #EDD066 50%, #F8E08A 80%, #D4A830 100%); box-shadow: 0 6px 12px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,250,210,0.8); transform: scale(1.01); }
+        .chaos-explosion { position: fixed; z-index: 50001; pointer-events: none; animation: fadeOut 1.2s ease-out forwards; }
+        .chaos-explosion img { width: auto; height: auto; max-width: 150px; max-height: 150px; pointer-events: none; display: block; }
+        .chaos-explosion.large img { max-width: 250px; max-height: 250px; }
+        .chaos-explosion.tiny img { max-width: 60px; max-height: 60px; }
+        @keyframes fadeOut { 0% { opacity: 1; transform: scale(0.8); } 30% { transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.5); display: none; } }
+        .shake { animation: screenShake 0.15s ease-in-out 0s 2; }
+        @keyframes screenShake { 0% { transform: translate(0px, 0px); } 25% { transform: translate(3px, -2px); } 50% { transform: translate(-2px, 4px); } 75% { transform: translate(1px, -1px); } 100% { transform: translate(0px, 0px); } }
+        .explosion-counter { position: fixed; top: 20px; right: 20px; background: transparent; color: white; padding: 8px 12px; font-family: 'SamsungOne','Samsung Sans',monospace; font-size: 18px; font-weight: 600; z-index: 50001; pointer-events: none; border: none; text-shadow: 0px 0px 3px rgba(0,0,0,0.5); }
+        .explosion-back-btn { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); border: 1px solid #888; color: white; font-family: 'SamsungOne', monospace; font-size: 16px; padding: 12px 24px; cursor: pointer; z-index: 50002; transition: all 0.2s; }
+        .explosion-back-btn:hover { background: #222; border-color: #aaa; }
+        .sport-mode-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 45000; display: none; }
+        .sport-canvas-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-block; }
+        .sport-canvas { display: block; width: 900px; height: 600px; cursor: crosshair; }
+        .sport-hit-counter { position: fixed; top: 20px; right: 20px; background: #1a1a1a; padding: 6px 12px; color: #ff4444; font-family: 'SamsungOne', monospace; font-size: 11px; font-weight: bold; border: 1px solid #555; pointer-events: none; z-index: 45001; }
+        .sport-zoom-level { position: fixed; bottom: 20px; right: 20px; background: #1a1a1a; padding: 6px 12px; color: #ddd; font-family: 'SamsungOne', monospace; font-size: 11px; border: 1px solid #555; pointer-events: none; z-index: 45001; }
+        .sport-magnifier { position: fixed; width: 200px; height: 200px; border-radius: 50%; border: 2px solid #222; box-shadow: 0 0 0 3px rgba(255,255,255,0.5); pointer-events: none; z-index: 45002; display: none; overflow: hidden; background: #111; }
+        .sport-magnifier canvas { width: 100%; height: 100%; display: block; }
+        .sport-magnifier .crosshair-line-h, .sport-magnifier .crosshair-line-v { position: absolute; background: #222; }
         .sport-magnifier .crosshair-line-h { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
         .sport-magnifier .crosshair-line-v { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
-        .sport-magnifier .crosshair-center {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 12px;
-            height: 12px;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 4;
-        }
-        .sport-magnifier .crosshair-center::before,
-        .sport-magnifier .crosshair-center::after {
-            content: "";
-            position: absolute;
-            background: white;
-        }
-        .sport-magnifier .crosshair-center::before {
-            top: 50%;
-            left: 0;
-            right: 0;
-            height: 2px;
-            transform: translateY(-50%);
-        }
-        .sport-magnifier .crosshair-center::after {
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            transform: translateX(-50%);
-        }
-        
-        .sport-target-message {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background: #1a1a1a;
-            color: #ff4444;
-            padding: 6px 12px;
-            font-family: 'SamsungOne', monospace;
-            font-size: 13px;
-            font-weight: bold;
-            pointer-events: none;
-            z-index: 45001;
-        }
-        
-        .sport-inventory {
-            position: fixed;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: #e8e8e8;
-            padding: 15px;
-            border: 1px solid #aaa;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            z-index: 45003;
-            width: 120px;
-        }
-        
-        .sport-inventory-title {
-            font-family: 'SamsungOne', monospace;
-            font-size: 13px;
-            font-weight: bold;
-            color: #222;
-            padding-bottom: 6px;
-        }
-        
-        .sport-inventory-slot {
-            width: 90px;
-            height: 90px;
-            background: white;
-            border: 1px solid #888;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-        
+        .sport-magnifier .crosshair-center { position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%); pointer-events: none; z-index: 4; }
+        .sport-magnifier .crosshair-center::before, .sport-magnifier .crosshair-center::after { content: ""; position: absolute; background: white; }
+        .sport-magnifier .crosshair-center::before { top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-50%); }
+        .sport-magnifier .crosshair-center::after { left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); }
+        .sport-target-message { position: fixed; bottom: 20px; left: 20px; background: #1a1a1a; color: #ff4444; padding: 6px 12px; font-family: 'SamsungOne', monospace; font-size: 13px; font-weight: bold; pointer-events: none; z-index: 45001; }
+        .sport-inventory { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); background: #e8e8e8; padding: 15px; border: 1px solid #aaa; display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 45003; width: 120px; }
+        .sport-inventory-title { font-family: 'SamsungOne', monospace; font-size: 13px; font-weight: bold; color: #222; padding-bottom: 6px; }
+        .sport-inventory-slot { width: 90px; height: 90px; background: white; border: 1px solid #888; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
         .sport-inventory-slot:hover { background: #f0f0f0; }
-        
         .sport-inventory-slot img { width: 70px; height: 70px; object-fit: contain; }
-        .sport-slot-label {
-            font-family: 'SamsungOne', monospace;
-            font-size: 9px;
-            margin-top: 4px;
-            color: #333;
-        }
+        .sport-slot-label { font-family: 'SamsungOne', monospace; font-size: 9px; margin-top: 4px; color: #333; }
     </style>
 </head>
 <body>
@@ -1047,9 +293,10 @@
     const sportPhoneSlot = document.getElementById('sportPhoneSlot');
     const sportRifleSlot = document.getElementById('sportRifleSlot');
     
-    // ==================== MUSIC REFERENCE ====================
+    // ==================== MUSIC ====================
+    // Use preloaded local file from repository
+    const musicUrl = 'Meat Beat Manifesto — She\'s Unreal [Subliminal Sandwich_ 1996] (www.lightaudio.ru).mp3';
     let finalMusic = null;
-    const musicUrl = 'https://mn1.sunproxy.net/file/NHNzaVpHZExjaTB5bitTNFR5Rm91bXZ0UmVvNExsNWZYRm1iTXp5MDlEYzlvZm9KQ3pTN3ZKakxtQnZJejFzcHV6TnJxai9xalc3SXI2TGdkSktzRlVyQitWQkVWOUsyVkJhT2h0UzFSbW89/Meat_Beat_Manifesto_-_She_s_Unreal_(mp3.mn).mp3';
     
     function stopMusic() {
         if (finalMusic && !finalMusic.paused) {
@@ -1667,10 +914,10 @@
     // ==================== FINAL SEQUENCE ====================
     function startFinalSequence() {
         try { 
-            finalMusic = new Audio(musicUrl); 
-            finalMusic.volume = 0.7; 
-            finalMusic.loop = true; 
-            finalMusic.play().catch(e => console.log("Music play failed:", e)); 
+            finalMusic = new Audio(musicUrl);
+            finalMusic.volume = 0.7;
+            finalMusic.loop = true;
+            finalMusic.play().catch(e => console.log("Music play failed:", e));
         } 
         catch(e) { console.log("Music error:", e); }
         setTimeout(() => { bgAvatar.classList.add('show'); }, 7000);
