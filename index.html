@@ -17,10 +17,7 @@
         .inventory-slot img { width: 70px; height: 70px; object-fit: contain; }
         .slot-label { font-family: 'SamsungOne', monospace; font-size: 9px; margin-top: 4px; color: #333; }
         .canvas-container { position: relative; display: inline-block; }
-        
-        /* ADDED A DARK BACKGROUND FALLBACK SO YOU CAN SEE THE CANVAS */
-        canvas { display: block; width: 900px; height: 600px; cursor: crosshair; background-color: #1a1a1a; } 
-        
+        canvas { display: block; width: 900px; height: 600px; cursor: crosshair; background-color: #1a1a1a; }
         .target-message { position: fixed; bottom: 20px; left: 20px; background: #1a1a1a; color: #ff4444; padding: 6px 12px; font-family: 'SamsungOne', monospace; font-size: 13px; font-weight: bold; pointer-events: none; z-index: 200; transition: all 0.5s ease-out; white-space: nowrap; }
         .target-message.growing { background: rgba(0,0,0,0.9); transition: all 2s ease-out; }
         .magnifier { position: fixed; width: 200px; height: 200px; border-radius: 50%; border: 2px solid #222; box-shadow: 0 0 0 3px rgba(255,255,255,0.5); pointer-events: none; z-index: 10000; display: none; overflow: hidden; background: #111; }
@@ -296,8 +293,7 @@
     const sportPhoneSlot = document.getElementById('sportPhoneSlot');
     const sportRifleSlot = document.getElementById('sportRifleSlot');
     
-    // ==================== MUSIC ====================
-    // Changed to .m4a
+    // ==================== MUSIC (DELAYED LOAD) ====================
     const musicUrl = 'music.m4a'; 
     let finalMusic = null;
     
@@ -915,13 +911,10 @@
     
     // ==================== FINAL SEQUENCE ====================
     function startFinalSequence() {
-        try { 
-            finalMusic = new Audio(musicUrl);
-            finalMusic.volume = 0.7;
-            finalMusic.loop = true;
-            finalMusic.play().catch(e => console.log("Music play failed:", e));
-        } 
-        catch(e) { console.log("Music error:", e); }
+        finalMusic = new Audio(musicUrl);
+        finalMusic.volume = 0.7;
+        finalMusic.loop = true;
+        finalMusic.play().catch(e => console.log("Music play failed:", e));
         setTimeout(() => { bgAvatar.classList.add('show'); }, 7000);
         setTimeout(() => { startVisualNovel(); }, 8000);
     }
