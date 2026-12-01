@@ -17,7 +17,7 @@
         .inventory-slot img { width: 70px; height: 70px; object-fit: contain; }
         .slot-label { font-family: 'SamsungOne', monospace; font-size: 9px; margin-top: 4px; color: #333; }
         .canvas-container { position: relative; display: inline-block; }
-        canvas { display: block; width: 900px; height: 600px; cursor: crosshair; background-color: #1a1a1a; }
+        canvas { display: block; width: 900px; height: 600px; cursor: crosshair; }
         .target-message { position: fixed; bottom: 20px; left: 20px; background: #1a1a1a; color: #ff4444; padding: 6px 12px; font-family: 'SamsungOne', monospace; font-size: 13px; font-weight: bold; pointer-events: none; z-index: 200; transition: all 0.5s ease-out; white-space: nowrap; }
         .target-message.growing { background: rgba(0,0,0,0.9); transition: all 2s ease-out; }
         .magnifier { position: fixed; width: 200px; height: 200px; border-radius: 50%; border: 2px solid #222; box-shadow: 0 0 0 3px rgba(255,255,255,0.5); pointer-events: none; z-index: 10000; display: none; overflow: hidden; background: #111; }
@@ -94,7 +94,7 @@
         .explosion-back-btn:hover { background: #222; border-color: #aaa; }
         .sport-mode-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 45000; display: none; }
         .sport-canvas-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-block; }
-        .sport-canvas { display: block; width: 900px; height: 600px; cursor: crosshair; background-color: #1a1a1a; }
+        .sport-canvas { display: block; width: 900px; height: 600px; cursor: crosshair; }
         .sport-hit-counter { position: fixed; top: 20px; right: 20px; background: #1a1a1a; padding: 6px 12px; color: #ff4444; font-family: 'SamsungOne', monospace; font-size: 11px; font-weight: bold; border: 1px solid #555; pointer-events: none; z-index: 45001; }
         .sport-zoom-level { position: fixed; bottom: 20px; right: 20px; background: #1a1a1a; padding: 6px 12px; color: #ddd; font-family: 'SamsungOne', monospace; font-size: 11px; border: 1px solid #555; pointer-events: none; z-index: 45001; }
         .sport-magnifier { position: fixed; width: 200px; height: 200px; border-radius: 50%; border: 2px solid #222; box-shadow: 0 0 0 3px rgba(255,255,255,0.5); pointer-events: none; z-index: 45002; display: none; overflow: hidden; background: #111; }
@@ -293,20 +293,10 @@
     const sportPhoneSlot = document.getElementById('sportPhoneSlot');
     const sportRifleSlot = document.getElementById('sportRifleSlot');
     
-    // ==================== MUSIC (AUTOPLAY FIX) ====================
-    const musicUrl = 'music.m4a'; 
-    let finalMusic = new Audio(musicUrl);
-    finalMusic.loop = true;
-    finalMusic.volume = 0.7;
+    // ==================== MUSIC ====================
+    const musicUrl = 'music.mp3'; 
+    let finalMusic = null;
     
-    // We start the music silently on the very first click to bypass browser autoplay blocks
-    document.body.addEventListener('click', function unlockAudio() {
-        finalMusic.play().then(() => {
-            finalMusic.pause(); // pause it immediately, we just wanted to unlock it
-        }).catch(e => console.log("Audio unlock failed:", e));
-        document.body.removeEventListener('click', unlockAudio);
-    }, { once: true });
-
     function stopMusic() {
         if (finalMusic && !finalMusic.paused) {
             finalMusic.pause();
@@ -734,13 +724,13 @@
     function updateVnAvatar() {
         if (currentAvatarIsMcqueen) {
             if (mcqueenAvatar.complete && mcqueenAvatar.naturalWidth > 1) {
-                vnAvatarDiv.innerHTML = `<img class="avatar-img" src="${mcqueenAvatar.src}" alt="McQueen" onerror="this.onerror=null; this.parentElement.innerHTML = '<div class=\'avatar-img\' style=\'background:#2a2a2e; border-radius:50%; width:150px; height:150px; display:flex; align-items:center; justify-content:center; color:#888;\'>MCQUEEN</div>';">`;
+                vnAvatarDiv.innerHTML = `<img class="avatar-img" src="${mcqueenAvatar.src}" alt="McQueen" onerror="this.onerror=null; this.parentElement.innerHTML = \`<div class='avatar-img' style='background:#2a2a2e; border-radius:50%; width:150px; height:150px; display:flex; align-items:center; justify-content:center; color:#888;'>MCQUEEN</div>\`;">`;
             } else {
                 vnAvatarDiv.innerHTML = `<div class="avatar-img" style="background:#2a2a2e; border-radius:50%; width:150px; height:150px; display:flex; align-items:center; justify-content:center; color:#888;">MCQUEEN</div>`;
             }
         } else {
             if (bgAvatar.complete && bgAvatar.naturalWidth > 1) {
-                vnAvatarDiv.innerHTML = `<img class="avatar-img" src="${bgAvatar.src}" alt="Avatar" onerror="this.onerror=null; this.parentElement.innerHTML = '${fallbackAvatarSVG}';">`;
+                vnAvatarDiv.innerHTML = `<img class="avatar-img" src="${bgAvatar.src}" alt="Avatar" onerror="this.onerror=null; this.parentElement.innerHTML = \`${fallbackAvatarSVG}\`;">`;
             } else {
                 vnAvatarDiv.innerHTML = fallbackAvatarSVG;
             }
@@ -921,7 +911,13 @@
     
     // ==================== FINAL SEQUENCE ====================
     function startFinalSequence() {
-        finalMusic.play().catch(e => console.log("Music play failed:", e));
+        try { 
+            finalMusic = new Audio(musicUrl);
+            finalMusic.volume = 0.7;
+            finalMusic.loop = true;
+            finalMusic.play().catch(e => console.log("Music play failed:", e));
+        } 
+        catch(e) { console.log("Music error:", e); }
         setTimeout(() => { bgAvatar.classList.add('show'); }, 7000);
         setTimeout(() => { startVisualNovel(); }, 8000);
     }
