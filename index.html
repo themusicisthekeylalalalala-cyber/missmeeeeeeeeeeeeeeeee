@@ -18,8 +18,8 @@
         .slot-label { font-family: 'SamsungOne', monospace; font-size: 9px; margin-top: 4px; color: #333; }
         .canvas-container { position: relative; display: inline-block; }
         
-        /* Removed the dark grey background */
-        canvas { display: block; width: 900px; height: 600px; cursor: crosshair; }
+        /* Canvas fallback */
+        canvas { display: block; width: 900px; height: 600px; cursor: crosshair; background-color: #1a1a1a; }
         
         .target-message { position: fixed; bottom: 20px; left: 20px; background: #1a1a1a; color: #ff4444; padding: 6px 12px; font-family: 'SamsungOne', monospace; font-size: 13px; font-weight: bold; pointer-events: none; z-index: 200; transition: all 0.5s ease-out; white-space: nowrap; }
         .target-message.growing { background: rgba(0,0,0,0.9); transition: all 2s ease-out; }
@@ -97,7 +97,7 @@
         .explosion-back-btn:hover { background: #222; border-color: #aaa; }
         .sport-mode-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 45000; display: none; }
         .sport-canvas-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-block; }
-        .sport-canvas { display: block; width: 900px; height: 600px; cursor: crosshair; }
+        .sport-canvas { display: block; width: 900px; height: 600px; cursor: crosshair; background-color: #1a1a1a; }
         .sport-hit-counter { position: fixed; top: 20px; right: 20px; background: #1a1a1a; padding: 6px 12px; color: #ff4444; font-family: 'SamsungOne', monospace; font-size: 11px; font-weight: bold; border: 1px solid #555; pointer-events: none; z-index: 45001; }
         .sport-zoom-level { position: fixed; bottom: 20px; right: 20px; background: #1a1a1a; padding: 6px 12px; color: #ddd; font-family: 'SamsungOne', monospace; font-size: 11px; border: 1px solid #555; pointer-events: none; z-index: 45001; }
         .sport-magnifier { position: fixed; width: 200px; height: 200px; border-radius: 50%; border: 2px solid #222; box-shadow: 0 0 0 3px rgba(255,255,255,0.5); pointer-events: none; z-index: 45002; display: none; overflow: hidden; background: #111; }
@@ -296,7 +296,7 @@
     const sportPhoneSlot = document.getElementById('sportPhoneSlot');
     const sportRifleSlot = document.getElementById('sportRifleSlot');
     
-    // ==================== MUSIC (DELAYED LOAD) ====================
+    // ==================== MUSIC ====================
     const musicUrl = 'music.m4a'; 
     let finalMusic = null;
     
@@ -912,14 +912,26 @@
     image2Btn.addEventListener('click', () => showMuseumImage('apple.jpg'));
     mcqueenBtn.addEventListener('click', toggleMcQueenMode);
     
-    // ==================== FINAL SEQUENCE ====================
+    // ==================== FINAL SEQUENCE (FIXED) ====================
     function startFinalSequence() {
+        // 1. Start the music exactly when this function is called
         finalMusic = new Audio(musicUrl);
         finalMusic.volume = 0.7;
         finalMusic.loop = true;
         finalMusic.play().catch(e => console.log("Music play failed:", e));
-        setTimeout(() => { bgAvatar.classList.add('show'); }, 7000);
-        setTimeout(() => { startVisualNovel(); }, 8000);
+
+        // 2. Forcefully hide ALL avatars to prevent duplication
+        document.querySelectorAll('.bg-avatar').forEach(img => img.classList.remove('show'));
+
+        // 3. Wait exactly 7 seconds, then show ONLY the current avatar
+        setTimeout(() => { 
+            if (bgAvatar) bgAvatar.classList.add('show'); 
+        }, 7000);
+
+        // 4. Wait 8 seconds, then start the visual novel text
+        setTimeout(() => { 
+            startVisualNovel(); 
+        }, 8000);
     }
     
     // ==================== ORIGINAL GAME SETUP ====================
@@ -1173,6 +1185,8 @@
         lens.style.display = 'none';
         smsCard.style.display = 'none';
         document.body.classList.remove('sms-mode');
+        
+        // THIS TRIGGERS THE MUSIC AND AVATAR SEQUENCE EXACTLY WHEN PHONE IS ANSWERED
         startFinalSequence();
     }
     
