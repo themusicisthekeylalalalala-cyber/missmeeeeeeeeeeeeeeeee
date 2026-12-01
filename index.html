@@ -447,10 +447,10 @@ sportTargetImg.src = 'me';
     }
     
     function onSportCanvasClick(e) {
-        const gunshotSound = new Audio('https://free-sound-effects.net/mp3/03/free-sound-1674847807.mp3');
-        gunshotSound.volume = 0.3;
-        gunshotSound.currentTime = 0;
-        gunshotSound.play().catch(err => console.log("Gunshot sound blocked:", err));
+const gunshotSound = new Audio('shoo.mp3');
+gunshotSound.volume = 0.3;
+gunshotSound.currentTime = 0;
+gunshotSound.play().catch(err => console.log("Gunshot sound blocked:", err));
         const rect = sportCanvas.getBoundingClientRect();
         const x = e.clientX, y = e.clientY;
         const insideCanvas = (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom);
@@ -1056,7 +1056,7 @@ targetImg.src = 'me';
     function onMouseMove(e) { currentMouseX = e.clientX; currentMouseY = e.clientY; updateMagnifier(currentMouseX, currentMouseY); }
     function onCanvasClick(e) {
         if (phase !== "SNIPING") return;
-        const gunshotSound = new Audio('https://free-sound-effects.net/mp3/03/free-sound-1674847807.mp3');
+        const gunshotSound = new Audio('shoo.mp3');
         gunshotSound.volume = 0.3;
         gunshotSound.currentTime = 0;
         gunshotSound.play().catch(err => console.log("Gunshot sound blocked:", err));
