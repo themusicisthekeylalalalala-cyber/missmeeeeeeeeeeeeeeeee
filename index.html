@@ -724,13 +724,13 @@
     function updateVnAvatar() {
         if (currentAvatarIsMcqueen) {
             if (mcqueenAvatar.complete && mcqueenAvatar.naturalWidth > 1) {
-                vnAvatarDiv.innerHTML = `<img class="avatar-img" src="${mcqueenAvatar.src}" alt="McQueen" onerror="this.onerror=null; this.parentElement.innerHTML = \`<div class='avatar-img' style='background:#2a2a2e; border-radius:50%; width:150px; height:150px; display:flex; align-items:center; justify-content:center; color:#888;'>MCQUEEN</div>\`;">`;
+                vnAvatarDiv.innerHTML = `<img class="avatar-img" src="${mcqueenAvatar.src}" alt="McQueen" onerror="this.onerror=null; this.parentElement.innerHTML = '<div class=\'avatar-img\' style=\'background:#2a2a2e; border-radius:50%; width:150px; height:150px; display:flex; align-items:center; justify-content:center; color:#888;\'>MCQUEEN</div>';">`;
             } else {
                 vnAvatarDiv.innerHTML = `<div class="avatar-img" style="background:#2a2a2e; border-radius:50%; width:150px; height:150px; display:flex; align-items:center; justify-content:center; color:#888;">MCQUEEN</div>`;
             }
         } else {
             if (bgAvatar.complete && bgAvatar.naturalWidth > 1) {
-                vnAvatarDiv.innerHTML = `<img class="avatar-img" src="${bgAvatar.src}" alt="Avatar" onerror="this.onerror=null; this.parentElement.innerHTML = \`${fallbackAvatarSVG}\`;">`;
+                vnAvatarDiv.innerHTML = `<img class="avatar-img" src="${bgAvatar.src}" alt="Avatar" onerror="this.onerror=null; this.parentElement.innerHTML = '${fallbackAvatarSVG}';">`;
             } else {
                 vnAvatarDiv.innerHTML = fallbackAvatarSVG;
             }
