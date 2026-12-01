@@ -162,8 +162,8 @@
 <div id="blackOut" class="black-screen"></div>
 
 <!-- Avatar Images -->
-<img id="bgAvatar" class="bg-avatar" src="https://s10.iimage.su/s/31/gxMh4BFxfdZFvaTk4gIZNQ98NRm9st01a4DhyU8wL.png" alt="Avatar">
-<img id="mcqueenAvatar" class="hidden" src="https://s10.iimage.su/s/31/gZMEpz6xhXR4mTRr7swbfPuzkeoZ9AFKbpzsO1PGr.png" alt="McQueen">
+<img id="bgAvatar" class="bg-avatar" src="me.png" alt="Avatar">
+<img id="mcqueenAvatar" class="hidden" src="meinMcQueen.png" alt="McQueen">
 
 <div id="vnOverlay" class="vn-overlay">
     <div class="vn-avatar" id="vnAvatar">
@@ -324,7 +324,7 @@
 const sportBuildingImg = new Image();
 const sportTargetImg = new Image();
 sportBuildingImg.src = 'building.jpg';
-sportTargetImg.src = 'me';
+sportTargetImg.src = 'me.png';
     
     let sportTargetWidth = 75, sportTargetHeight = 75;
     let sportTargetNaturalWidth = 0, sportTargetNaturalHeight = 0;
@@ -744,7 +744,7 @@ gunshotSound.play().catch(err => console.log("Gunshot sound blocked:", err));
         if (currentAvatarIsMcqueen) {
             bgAvatar.src = mcqueenAvatar.src;
         } else {
-            bgAvatar.src = 'https://s10.iimage.su/s/31/gxMh4BFxfdZFvaTk4gIZNQ98NRm9st01a4DhyU8wL.png';
+            bgAvatar.src = 'me.png';
         }
         bgAvatar.classList.add('show');
         updateVnAvatar();
@@ -934,7 +934,7 @@ gunshotSound.play().catch(err => console.log("Gunshot sound blocked:", err));
 const buildingImg = new Image();
 const targetImg = new Image();
 buildingImg.src = 'building.jpg';
-targetImg.src = 'me';
+targetImg.src = 'me.png';
     
     let targetWidth = 75, targetHeight = 75;
     let targetVisible = false, currentPositionIndex = 0, hitCount = 0, phase = "SNIPING";
