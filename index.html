@@ -78,7 +78,7 @@
         .hidden { display: none; }
         .back-menu-btn { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: black; border: 1px solid #444; color: white; font-family: 'SamsungOne', monospace; font-size: 13px; padding: 8px 14px; cursor: pointer; z-index: 30002; display: none; transition: all 0.2s; }
         .back-menu-btn:hover { background: #222; border-color: #888; }
-        .explosion-game-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://www.infranews.ru/wp-content/uploads/2023/07/1920_aerialviewofvancouverport.jpg'); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed; z-index: 50000; display: none; flex-direction: column; justify-content: center; align-items: center; }
+        .explosion-game-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('port.jpg'); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed; z-index: 50000; display: none; flex-direction: column; justify-content: center; align-items: center; }
         .fireworks-btn { background: linear-gradient(145deg, #C59B27 0%, #F5D76E 20%, #E8C345 50%, #F5D76E 80%, #C59B27 100%); border: 1px solid #A67C1E; color: white; font-size: 2rem; font-weight: bold; padding: 24px 48px; cursor: pointer; font-family: 'SamsungOne','Samsung Sans',system-ui,'Segoe UI',sans-serif; letter-spacing: 2px; text-shadow: 0px 1px 2px rgba(0,0,0,0.3); border-radius: 0px; box-shadow: 0 4px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,245,200,0.6), inset 0 -1px 0 rgba(0,0,0,0.1); transition: transform 0.08s linear, box-shadow 0.1s ease; margin-bottom: 30px; }
         .fireworks-btn:active { transform: scale(0.96); background: linear-gradient(145deg, #B8891F 0%, #E2BE4A 20%, #D4A830 50%, #E2BE4A 80%, #B8891F 100%); box-shadow: 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,245,200,0.4); }
         .fireworks-btn:hover { background: linear-gradient(145deg, #D4A830 0%, #F8E08A 20%, #EDD066 50%, #F8E08A 80%, #D4A830 100%); box-shadow: 0 6px 12px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,250,210,0.8); transform: scale(1.01); }
@@ -122,11 +122,11 @@
     <div class="inventory">
         <div class="inventory-title">INVENTORY</div>
         <div class="inventory-slot" id="phoneSlot">
-            <img id="phoneImg" src="https://s10.iimage.su/s/27/gW2SHD5xEsCJRzeePEv9MjGtd1C4LX32eDUT8uU8R.png" alt="Phone">
+            <img id="phoneImg" src="phone.png" alt="Phone">
             <div class="slot-label">Mobile Phone</div>
         </div>
         <div class="inventory-slot" id="rifleSlot">
-            <img id="rifleImg" src="https://s10.iimage.su/s/27/gDuuFXOxF9mwi01vDLyVjm778X6vCeDjVlv2zr3oz.png" alt="Rifle">
+            <img id="rifleImg" src="rifle.png" alt="Rifle">
             <div class="slot-label">Sniper Rifle</div>
         </div>
     </div>
@@ -178,8 +178,8 @@
     </div>
     <div id="vnText" class="vn-text"></div>
     <div id="vnImageContainer" class="vn-image-container">
-        <img id="vnImage1" class="vn-image" src="https://i.pinimg.com/736x/23/99/12/2399127a84ad940fd817df0e5ea5514f.jpg" alt="Drawing 1">
-        <img id="vnImage2" class="vn-image" src="https://i.pinimg.com/736x/4c/bb/00/4cbb003a78ae7b640fa44ee22dee987b.jpg" alt="Drawing 2">
+        <img id="vnImage1" class="vn-image" src="cemetery" alt="cemetery">
+        <img id="vnImage2" class="vn-image" src="apple of my eye.jpg" alt="apple of my eye.jpg">
     </div>
     <div class="vn-nav">
         <button id="vnBackBtn" class="vn-nav-btn">◀</button>
@@ -213,11 +213,11 @@
     <div class="sport-inventory">
         <div class="sport-inventory-title">INVENTORY</div>
         <div class="sport-inventory-slot" id="sportPhoneSlot">
-            <img id="sportPhoneImg" src="https://s10.iimage.su/s/27/gW2SHD5xEsCJRzeePEv9MjGtd1C4LX32eDUT8uU8R.png" alt="Phone">
+            <img id="phoneImg" src="phone.png" alt="Phone">
             <div class="sport-slot-label">Mobile Phone</div>
         </div>
         <div class="sport-inventory-slot" id="sportRifleSlot">
-            <img id="sportRifleImg" src="https://s10.iimage.su/s/27/gDuuFXOxF9mwi01vDLyVjm778X6vCeDjVlv2zr3oz.png" alt="Rifle">
+            <img id="rifleImg" src="rifle.png" alt="Rifle">
             <div class="sport-slot-label">Sniper Rifle</div>
         </div>
     </div>
@@ -295,7 +295,7 @@
     
     // ==================== MUSIC ====================
     // Use preloaded local file from repository
-    const musicUrl = 'Meat Beat Manifesto — She\'s Unreal [Subliminal Sandwich_ 1996] (www.lightaudio.ru).mp3';
+    const musicUrl = 'Meat Beat Manifesto — She's Unreal [Subliminal Sandwich_ 1996] (www.lightaudio.ru).mp3';
     let finalMusic = null;
     
     function stopMusic() {
@@ -321,10 +321,10 @@
     sportCanvas.width = CANVAS_W; sportCanvas.height = CANVAS_H;
     sportMagnifierCanvas.width = LENS_SIZE; sportMagnifierCanvas.height = LENS_SIZE;
     
-    const sportBuildingImg = new Image();
-    const sportTargetImg = new Image();
-    sportBuildingImg.src = 'https://i.pinimg.com/1200x/64/0a/cf/640acf3a6ee0628a7eadf90ef26f6bad.jpg';
-    sportTargetImg.src = 'https://s10.iimage.su/s/27/gU8erGwxp2fivv6QSJs7c9QIfb0kKys1PIVAePrU2.png';
+const sportBuildingImg = new Image();
+const sportTargetImg = new Image();
+sportBuildingImg.src = 'building.jpg';
+sportTargetImg.src = 'me';
     
     let sportTargetWidth = 75, sportTargetHeight = 75;
     let sportTargetNaturalWidth = 0, sportTargetNaturalHeight = 0;
@@ -506,8 +506,8 @@
     });
     
     // ==================== EXPLOSION GAME VARIABLES ====================
-    const GIF_URL = "https://media.tenor.com/DqOx5At4J4cAAAAi/explosion.gif";
-    const EXPLOSION_SOUND_URL = "https://sound-pack.ru/download/Sound_19550.mp3";
+    const GIF_URL = "explosionlol.gif";
+    const EXPLOSION_SOUND_URL = "explosion.mp3";
     let explosionCount = 0;
     let audioPool = [];
     const MAX_AUDIO_POOL = 5;
@@ -931,10 +931,10 @@
     mainCanvas.width = 900; mainCanvas.height = 600;
     magnifierCanvas.width = 200; magnifierCanvas.height = 200;
     
-    const buildingImg = new Image();
-    const targetImg = new Image();
-    buildingImg.src = 'https://i.pinimg.com/1200x/64/0a/cf/640acf3a6ee0628a7eadf90ef26f6bad.jpg';
-    targetImg.src = 'https://s10.iimage.su/s/27/gU8erGwxp2fivv6QSJs7c9QIfb0kKys1PIVAePrU2.png';
+const buildingImg = new Image();
+const targetImg = new Image();
+buildingImg.src = 'building.jpg';
+targetImg.src = 'me';
     
     let targetWidth = 75, targetHeight = 75;
     let targetVisible = false, currentPositionIndex = 0, hitCount = 0, phase = "SNIPING";
@@ -1073,13 +1073,13 @@
         }
     }
     
-    const notificationSound = new Audio('https://zvukitop.com/wp-content/uploads/2021/01/zvuk-opovesheniya-ili-uvedomlenia-iphone.mp3');
+    const notificationSound = new Audio('notification.mp3');
     let vibrationAudio = null, vibrationInterval = null;
     
     function startVibration() {
         if (vibrationInterval) clearInterval(vibrationInterval);
         if (!vibrationAudio) {
-            vibrationAudio = new Audio('https://zvukogram.com/mp3/45/phone-vibrates-like-a-mosquito-repetitive.mp3');
+            vibrationAudio = new Audio('vibr');
             vibrationAudio.loop = true;
         }
         vibrationAudio.currentTime = 0;
