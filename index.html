@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    
+    <!-- АВТОМАТИЧЕСКИЙ СБРОС КЭША -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
     <title>Miss me?</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
@@ -18,7 +24,6 @@
         .slot-label { font-family: 'SamsungOne', monospace; font-size: 9px; margin-top: 4px; color: #333; }
         .canvas-container { position: relative; display: inline-block; }
         
-        /* Canvas fallback */
         canvas { display: block; width: 900px; height: 600px; cursor: crosshair; background-color: #1a1a1a; }
         
         .target-message { position: fixed; bottom: 20px; left: 20px; background: #1a1a1a; color: #ff4444; padding: 6px 12px; font-family: 'SamsungOne', monospace; font-size: 13px; font-weight: bold; pointer-events: none; z-index: 200; transition: all 0.5s ease-out; white-space: nowrap; }
