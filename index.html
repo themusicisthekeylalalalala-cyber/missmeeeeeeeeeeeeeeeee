@@ -178,8 +178,8 @@
     </div>
     <div id="vnText" class="vn-text"></div>
     <div id="vnImageContainer" class="vn-image-container">
-        <img id="vnImage1" class="vn-image" src="cemetery" alt="cemetery">
-        <img id="vnImage2" class="vn-image" src="apple of my eye.jpg" alt="apple of my eye.jpg">
+        <img id="vnImage1" class="vn-image" src="cemetery.jpg" alt="cemetery">
+        <img id="vnImage2" class="vn-image" src="apple.jpg" alt="apple">
     </div>
     <div class="vn-nav">
         <button id="vnBackBtn" class="vn-nav-btn">◀</button>
@@ -294,8 +294,7 @@
     const sportRifleSlot = document.getElementById('sportRifleSlot');
     
     // ==================== MUSIC ====================
-    // Use preloaded local file from repository
-    const musicUrl = 'Meat Beat Manifesto — She's Unreal [Subliminal Sandwich_ 1996] (www.lightaudio.ru).mp3';
+    const musicUrl = 'music.mp3'; 
     let finalMusic = null;
     
     function stopMusic() {
@@ -321,10 +320,10 @@
     sportCanvas.width = CANVAS_W; sportCanvas.height = CANVAS_H;
     sportMagnifierCanvas.width = LENS_SIZE; sportMagnifierCanvas.height = LENS_SIZE;
     
-const sportBuildingImg = new Image();
-const sportTargetImg = new Image();
-sportBuildingImg.src = 'building.jpg';
-sportTargetImg.src = 'me.png';
+    const sportBuildingImg = new Image();
+    const sportTargetImg = new Image();
+    sportBuildingImg.src = 'building.jpg';
+    sportTargetImg.src = 'me.png';
     
     let sportTargetWidth = 75, sportTargetHeight = 75;
     let sportTargetNaturalWidth = 0, sportTargetNaturalHeight = 0;
@@ -447,10 +446,10 @@ sportTargetImg.src = 'me.png';
     }
     
     function onSportCanvasClick(e) {
-const gunshotSound = new Audio('shoo.mp3');
-gunshotSound.volume = 0.3;
-gunshotSound.currentTime = 0;
-gunshotSound.play().catch(err => console.log("Gunshot sound blocked:", err));
+        const gunshotSound = new Audio('shoo.mp3');
+        gunshotSound.volume = 0.3;
+        gunshotSound.currentTime = 0;
+        gunshotSound.play().catch(err => console.log("Gunshot sound blocked:", err));
         const rect = sportCanvas.getBoundingClientRect();
         const x = e.clientX, y = e.clientY;
         const insideCanvas = (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom);
@@ -478,7 +477,6 @@ gunshotSound.play().catch(err => console.log("Gunshot sound blocked:", err));
     window.addEventListener('mousemove', onSportMouseMove);
     sportBuildingImg.onload = () => { drawSportScene(); };
     
-    // Sport inventory tooltips with "Inspect" and "Equip"
     let sportTooltip = null;
     function showSportTooltip(text, x, y) {
         if (sportTooltip) sportTooltip.remove();
@@ -907,8 +905,8 @@ gunshotSound.play().catch(err => console.log("Gunshot sound blocked:", err));
     
     // ==================== POST-SEQUENCE BUTTONS ====================
     birthdayBtn.addEventListener('click', startConfetti);
-    image1Btn.addEventListener('click', () => showMuseumImage('https://i.pinimg.com/736x/23/99/12/2399127a84ad940fd817df0e5ea5514f.jpg'));
-    image2Btn.addEventListener('click', () => showMuseumImage('https://i.pinimg.com/736x/4c/bb/00/4cbb003a78ae7b640fa44ee22dee987b.jpg'));
+    image1Btn.addEventListener('click', () => showMuseumImage('cemetery.jpg'));
+    image2Btn.addEventListener('click', () => showMuseumImage('apple.jpg'));
     mcqueenBtn.addEventListener('click', toggleMcQueenMode);
     
     // ==================== FINAL SEQUENCE ====================
@@ -931,10 +929,10 @@ gunshotSound.play().catch(err => console.log("Gunshot sound blocked:", err));
     mainCanvas.width = 900; mainCanvas.height = 600;
     magnifierCanvas.width = 200; magnifierCanvas.height = 200;
     
-const buildingImg = new Image();
-const targetImg = new Image();
-buildingImg.src = 'building.jpg';
-targetImg.src = 'me.png';
+    const buildingImg = new Image();
+    const targetImg = new Image();
+    buildingImg.src = 'building.jpg';
+    targetImg.src = 'me.png';
     
     let targetWidth = 75, targetHeight = 75;
     let targetVisible = false, currentPositionIndex = 0, hitCount = 0, phase = "SNIPING";
@@ -1079,7 +1077,7 @@ targetImg.src = 'me.png';
     function startVibration() {
         if (vibrationInterval) clearInterval(vibrationInterval);
         if (!vibrationAudio) {
-            vibrationAudio = new Audio('vibr');
+            vibrationAudio = new Audio('vibr.mp3');
             vibrationAudio.loop = true;
         }
         vibrationAudio.currentTime = 0;
